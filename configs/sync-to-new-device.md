@@ -28,6 +28,7 @@ git clone https://github.com/AranLau/Talulah-Arutorias.git
 | 步骤 | 命令 | 对照文件 |
 |---|---|---|
 | 登录 GitHub 并开通唤醒 | `orca bot connectors --offer github` | `configs/orca-host.md` 连接器表 |
+| 配 agent 凭据槽位 | 按 `configs/agent-keys.md` 在项目 Secrets & environment 填直连形态 env + secret | `configs/agent-keys.md` |
 | 装插件 | `orca plugin install stablyai.orca-github-vscode-theme` 等 | 同上「插件」 |
 | 加插件目录 | 需要时 `orca plugin catalog add <git-url> --approve` | 同上 |
 | 登录各 agent 账号 | 用 `orca account add` 或在 Settings 里登录 | 同上「Agent 账号」 |
@@ -52,6 +53,12 @@ orca environment list          # 无远程环境时显示 No saved environments
 orca automations list          # 无
 orca mcp list                  # 无
 ```
+
+另验凭据槽位（见 `configs/agent-keys.md`）：
+
+- 项目 Secrets & environment 点 **Check** → Ready。
+- 从 Orca 进项目开 cc → 模型解析为 `mimo-v2.6-flash` / `mimo-v2.6-pro`。
+- 从非 Orca shell 开 cc → 鉴权失败（预期，说明没有常驻凭据泄露）。
 
 ## 已知坑
 
